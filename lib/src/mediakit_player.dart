@@ -65,6 +65,9 @@ class MediaKitPlayer extends AudioPlayerPlatform {
     // when it can't read one the whole load fails. just_audio only plays audio
     setProperty(_player, 'sub-auto', 'no');
 
+    // mpv stops for good on a seek past the buffer of a stream without a length
+    setProperty(_player, 'force-seekable', 'yes');
+
     if (JustAudioMediaKit.prefetchPlaylist) {
       setProperty(_player, 'prefetch-playlist', 'yes');
     }
