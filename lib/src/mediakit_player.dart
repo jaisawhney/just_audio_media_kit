@@ -68,6 +68,9 @@ class MediaKitPlayer extends AudioPlayerPlatform {
     // mpv stops for good on a seek past the buffer of a stream without a length
     setProperty(_player, 'force-seekable', 'yes');
 
+    // media_kit lowers this to 5 s, and mpv stops for good when it runs out
+    setProperty(_player, 'network-timeout', '60');
+
     if (JustAudioMediaKit.prefetchPlaylist) {
       setProperty(_player, 'prefetch-playlist', 'yes');
     }
