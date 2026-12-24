@@ -453,6 +453,9 @@ class MediaKitPlayer extends AudioPlayerPlatform {
   Future<void> release() async {
     _logger.info('releasing player resources');
     _mediaOpened = false;
+    // a load that's still waiting would never finish
+    final load = _loadCompleter;
+    if (load != null && !load.isCompleted) load.complete(null);
     await _player.dispose();
     // cancel all stream subscriptions
     for (final StreamSubscription subscription in _streamSubscriptions) {
